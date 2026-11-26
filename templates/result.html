@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Internship Risk Result</title>
+</head>
+
+<body>
+
+    <h1>Internship Checker Result</h1>
+
+    <h3>Company: {{ company }}</h3>
+
+    <h2>Risk Score: {{ risk_score }}/100</h2>
+
+    <h2>Risk Level: {{ risk_level }}</h2>
+
+    <h3>Reasons:</h3>
+
+    {% if reasons %}
+        <ul>
+        {% for reason in reasons %}
+            <li>{{ reason }}</li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No matching red flags found in the entered text.</p>
+    {% endif %}
+
+    <p>
+        Note: This is a preliminary automated check.
+        A low score does not guarantee that an internship is genuine.
+    </p>
+
+    <a href="/">Go Back</a>
+
+</body>
+</html>

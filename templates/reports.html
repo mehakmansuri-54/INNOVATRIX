@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Past Internship Reports</title>
+
+    <style>
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f6fb;
+
+            padding: 30px;
+
+        }
+
+        .container {
+
+            max-width: 1000px;
+
+            margin: auto;
+
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 12px;
+
+        }
+
+        h1 {
+
+            text-align: center;
+
+            color: #263b75;
+
+        }
+
+        table {
+
+            width: 100%;
+
+            border-collapse: collapse;
+
+            margin-top: 25px;
+
+        }
+
+        th, td {
+
+            padding: 12px;
+
+            border: 1px solid #ddd;
+
+            text-align: left;
+
+        }
+
+        th {
+
+            background: #3457a5;
+
+            color: white;
+
+        }
+
+        tr:nth-child(even) {
+
+            background: #f2f2f2;
+
+        }
+
+        a {
+
+            color: #3457a5;
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Past Internship Reports</h1>
+
+    {% if reports %}
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Company</th>
+
+            <th>Risk Score</th>
+
+            <th>Risk Level</th>
+
+            <th>Reasons</th>
+
+            <th>Date</th>
+
+        </tr>
+
+        {% for report in reports %}
+
+        <tr>
+
+            <td>{{ report['id'] }}</td>
+
+            <td>{{ report['company'] }}</td>
+
+            <td>{{ report['risk_score'] }}/100</td>
+
+            <td>{{ report['risk_level'] }}</td>
+
+            <td>{{ report['reasons'] }}</td>
+
+            <td>{{ report['date'] }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No reports available yet.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/">Go Back to Home</a>
+
+</div>
+
+</body>
+
+</html>
